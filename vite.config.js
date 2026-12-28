@@ -1,16 +1,12 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  // root: '.',
   base: './',
   server: {
     open: 'index.html',
   },
-  worker: {
-    format: 'esm'
-  },
-  // exclude @niivue/niimath from optimization
+  // pre-bundling loses the dcm2niix worker
   optimizeDeps: {
-    exclude: ['@niivue/niimath']
+    exclude: ['@niivue/dcm2niix']
   }
 })

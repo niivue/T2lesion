@@ -1355,6 +1355,7 @@ self.addEventListener(
   'message',
   function (event) {
     runInferenceWW(event.data.opts, event.data.modelEntry, event.data.niftiHeader, event.data.niftiImage)
+      .catch((err) => callbackUI(err.message, -1, err.message))
   },
   false
 )
